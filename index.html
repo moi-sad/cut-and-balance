@@ -3,150 +3,210 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Личный кабинет СД1</title>
- <style>
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; }
-  main { max-width: 440px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-  .hidden { display: none !important; }
-  .flex { display: flex; align-items: center; }
-  .justify-between { justify-content: space-between; }
-  .gap-2 { gap: 8px; }
-  .grid { display: grid; gap: 8px; }
-  .grid-cols-2 { grid-template-columns: 1fr 1fr; }
-  .grid-cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-  .bg-slate-900 { background: #0f172a; color: #fff; }
-  .bg-white, .bg-slate-50, .bg-gray-50 { background: #fff; }
-  .bg-indigo-50 { background: #eef2ff; color: #1e1b4b; }
-  .bg-red-50 { background: #fef2f2; color: #991b1b; }
-  .bg-amber-50 { background: #fffbeb; color: #92400e; }
-  .bg-emerald-600 { background: #059669; color: #fff; }
-  .bg-slate-800 { background: #1e293b; color: #fff; }
-  .p-4 { padding: 16px; } .p-3 { padding: 12px; } .p-2 { padding: 8px; }
-  .rounded-2xl, .rounded-xl, .rounded-lg { border-radius: 12px; }
-  .border { border: 1px solid #e2e8f0; }
-  .text-center { text-align: center; }
-  .font-bold, .font-semibold { font-weight: 700; }
-  .text-lg { font-size: 18px; } .text-sm { font-size: 14px; } .text-xs { font-size: 12px; } .text-\[10px\] { font-size: 10px; }
-  .text-slate-400 { color: #94a3b8; } .text-emerald-400 { color: #34d399; }
-  input, select, textarea { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; margin-top: 4px; background: #fff; color: #0f172a; }
-  button { padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-weight: 600; cursor: pointer; }
-  .w-full { width: 100%; }
-  #glucoseInput { width: 68px; text-align: center; background: #1e293b; color: #34d399; border-color: #334155; font-weight: 700; }
-  ul { list-style: none; padding: 0; margin: 8px 0 0; }
-  li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f1f5f9; }
-</style>
+  <title>Дневник СД1 (Автономный)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; }
+    main { max-width: 440px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; padding-bottom: 50px; }
+    .hidden { display: none !important; }
+    .flex { display: flex; align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; }
+    .dash { background: #0f172a; color: #fff; border-radius: 16px; padding: 14px; text-align: center; }
+    .label-xs { font-size: 10px; color: #94a3b8; text-transform: uppercase; margin: 0; }
+    .val-lg { font-size: 18px; font-weight: 700; margin: 2px 0; }
+    .sub-xs { font-size: 10px; color: #94a3b8; margin: 0; }
+    input, select, textarea { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; margin-top: 4px; background: #fff; }
+    button { padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-weight: 600; cursor: pointer; font-size: 13px; background: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; border: none; width: 100%; }
+    .btn-green { background: #059669; color: #fff; border: none; width: 100%; }
+    #glucoseInput { width: 68px; text-align: center; background: #1e293b; color: #34d399; border-color: #334155; font-weight: 700; margin-top: 4px; }
+    .warn-red { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 10px; border-radius: 10px; font-size: 12px; }
+    .warn-amber { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px; border-radius: 10px; font-size: 12px; }
+    .bolus-box { background: #eef2ff; color: #1e1b4b; padding: 10px; border-radius: 10px; margin-top: 8px; }
+    .badge { background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    ul { list-style: none; padding: 0; margin: 8px 0; border-top: 1px solid #f1f5f9; }
+    li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
+    label { font-size: 11px; color: #475569; display: block; }
+  </style>
 </head>
-<body class="bg-white text-gray-900 font-sans antialiased">
-  <main class="max-w-md mx-auto p-4 space-y-4 pb-16">
-    <div class="flex justify-between items-center">
-      <h1 class="text-lg font-bold">Личный кабинет СД1</h1>
-      <button id="toggleSettingsBtn" onclick="toggleSettings()" class="px-3 py-1.5 bg-gray-100 border rounded-lg text-xs font-semibold">⚙️ Настройки</button>
-    </div>
-
-    <div id="settingsPanel" class="hidden bg-slate-50 p-4 rounded-2xl space-y-3 text-xs border shadow-sm">
-      <div class="font-bold text-sm">Быстрый выбор провайдера</div>
-      <div class="grid grid-cols-2 gap-1.5">
-        <button type="button" onclick="applyPreset('https://openrouter.ai', 'openai/gpt-4o-mini')" class="p-2 text-left rounded-lg border bg-white font-semibold">OpenRouter (рек.)</button>
-        <button type="button" onclick="applyPreset('https://proxyapi.ru', 'gpt-4o-mini')" class="p-2 text-left rounded-lg border bg-white font-semibold">ProxyAPI (РФ)</button>
-        <button type="button" onclick="applyPreset('https://deepseek.com', 'deepseek-chat')" class="p-2 text-left rounded-lg border bg-white font-semibold">DeepSeek</button>
-        <button type="button" onclick="applyPreset('https://openai.com', 'gpt-4o-mini')" class="p-2 text-left rounded-lg border bg-white font-semibold">OpenAI (VPN)</button>
-      </div>
-      <div>
-        <label class="block text-gray-600 font-medium">API Ключ</label>
-        <input id="apiKeyInput" type="password" placeholder="sk-or-v1-..." class="w-full p-2 border rounded-lg bg-white mt-1" />
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <div>
-          <label class="block text-gray-600">Base URL</label>
-          <input id="apiUrlInput" type="text" value="https://openrouter.ai" class="w-full p-2 border rounded-lg bg-white mt-1" />
-        </div>
-        <div>
-          <label class="block text-gray-600">Модель</label>
-          <input id="modelInput" type="text" value="openai/gpt-4o-mini" class="w-full p-2 border rounded-lg bg-white mt-1" />
-        </div>
-      </div>
-      <label class="flex items-center gap-2 pt-1 cursor-pointer">
-        <input id="useProxyInput" type="checkbox" />
-        <span>Принудительно использовать шлюз обхода блокировок</span>
-      </label>
-      <div class="grid grid-cols-3 gap-2 pt-2 border-t">
-        <div><label class="block text-gray-600">Вес (кг)</label><input id="weightInput" type="number" value="75" class="w-full p-1.5 border rounded-lg bg-white mt-1" /></div>
-        <div><label class="block text-gray-600">Рост (см)</label><input id="heightInput" type="number" value="178" class="w-full p-1.5 border rounded-lg bg-white mt-1" /></div>
-        <div><label class="block text-gray-600">Возраст</label><input id="ageInput" type="number" value="30" class="w-full p-1.5 border rounded-lg bg-white mt-1" /></div>
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <div><label class="block text-gray-600">Пол</label><select id="genderInput" class="w-full p-1.5 border rounded-lg bg-white mt-1"><option value="male">Мужской</option><option value="female">Женский</option></select></div>
-        <div><label class="block text-gray-600">Цель</label><select id="goalInput" class="w-full p-1.5 border rounded-lg bg-white mt-1"><option value="maintain">Удержание</option><option value="lose">Снижение веса</option><option value="gain">Набор массы</option></select></div>
-      </div>
-      <div class="grid grid-cols-3 gap-2">
-        <div><label class="block text-gray-600">УК (ед/ХЕ)</label><input id="carbRatioInput" type="number" step="0.1" value="1.5" class="w-full p-1.5 border rounded-lg bg-white mt-1" /></div>
-        <div><label class="block text-gray-600">ФЧИ</label><input id="isfInput" type="number" step="0.1" value="2.0" class="w-full p-1.5 border rounded-lg bg-white mt-1" /></div>
-        <div><label class="block text-gray-600">Цель СК</label><input id="targetGlucoseInput" type="number" step="0.1" value="5.5" class="w-full p-1.5 border rounded-lg bg-white mt-1" /></div>
-      </div>
-      <button onclick="saveSettings()" class="w-full py-2.5 bg-slate-900 text-white rounded-xl font-semibold">Сохранить настройки</button>
-    </div>
-
-    <div class="grid grid-cols-3 gap-2 bg-slate-900 text-white p-4 rounded-2xl text-center">
-      <div><p class="text-[10px] text-slate-400 uppercase">Остаток ккал</p><p id="remainingKcalDisplay" class="text-lg font-bold">2000</p><p id="targetKcalDisplay" class="text-[10px] text-slate-400">из 2000</p></div>
-      <div><p class="text-[10px] text-slate-400 uppercase">Шаги / День</p><p id="targetStepsDisplay" class="text-lg font-bold">9 000</p><p id="proteinDisplay" class="text-[10px] text-slate-400">Белок: 0/112г</p></div>
-      <div><label class="text-[10px] text-slate-400 uppercase block">Сахар (ммоль)</label><input id="glucoseInput" type="number" step="0.1" value="6.0" oninput="checkGlucoseWarnings()" class="w-16 mx-auto mt-1 p-1 rounded bg-slate-800 border border-slate-700 text-center font-bold text-emerald-400" /></div>
-    </div>
-    <div id="highGlucoseWarn" class="hidden p-3 bg-red-50 border border-red-200 text-red-800 rounded-xl text-xs">⚠️ Сахар выше 13 ммоль/л: отложите интенсивную ходьбу и проверьте кетоны.</div>
-    <div id="lowGlucoseWarn" class="hidden p-3 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl text-xs">⚠️ Гипогликемия (&lt;3.9): примите 15 г быстрых углеводов (1.5 ХЕ) без инсулина!</div>
-    <div id="errorBox" class="hidden p-3 bg-red-50 border border-red-300 text-red-700 rounded-xl text-xs break-words"></div>
-
-    <div class="bg-gray-50 p-3 rounded-2xl border space-y-2">
+<body>
+  <main>
+    <div class="flex justify-between">
+      <strong style="font-size:17px;">Дневник СД1</strong>
       <div class="flex gap-2">
-        <textarea id="mealInput" rows="2" placeholder="гречка 100 г, котлета 1 шт..." class="w-full p-2.5 border rounded-xl text-sm bg-white"></textarea>
-        <button type="button" onclick="startVoiceInput()" class="px-3.5 bg-white border rounded-xl text-lg">🎤</button>
+        <button onclick="toggleBox('customFoodBox')">+ Продукт</button>
+        <button onclick="toggleBox('settingsBox')">⚙️ Настройки</button>
       </div>
-      <button id="analyzeBtn" onclick="handleAnalyze()" class="w-full py-3 bg-slate-800 text-white font-medium rounded-xl disabled:opacity-50 text-sm">Рассчитать блюдо</button>
     </div>
 
-    <div id="resultCard" class="hidden border rounded-2xl p-4 space-y-3 bg-white shadow-sm">
-      <div class="flex justify-between items-center border-b pb-2">
-        <span id="resScore" class="font-bold text-sm">Оценка: -/10</span>
-        <span id="resXe" class="px-2.5 py-1 bg-blue-100 text-blue-800 rounded-lg text-xs font-bold">0 ХЕ</span>
+    <!-- Добавление своего продукта -->
+    <div id="customFoodBox" class="hidden card">
+      <strong style="font-size:14px;">Добавить продукт в базу (на 100 г)</strong>
+      <div style="margin-top:8px;"><label>Название продукта</label><input id="cfName" placeholder="Например: Творожный сырок" /></div>
+      <div class="grid-3" style="margin-top:8px;">
+        <div><label>Ккал</label><input id="cfKcal" type="number" placeholder="380" /></div>
+        <div><label>Белки (г)</label><input id="cfProt" type="number" step="0.1" placeholder="8" /></div>
+        <div><label>Углеводы (г)</label><input id="cfCarb" type="number" step="0.1" placeholder="32" /></div>
       </div>
-      <p id="resSummary" class="text-xs text-gray-700"></p>
-      <p id="resWarning" class="hidden text-xs text-amber-800 bg-amber-50 p-2 rounded-lg"></p>
-      <div id="bolusBox" class="bg-indigo-50 p-3 rounded-xl">
-        <p id="resTotalBolus" class="font-bold text-indigo-950 text-sm"></p>
-        <p id="resBolusDetails" class="text-indigo-700 text-[11px] mt-0.5"></p>
+      <div class="grid-2" style="margin-top:8px;">
+        <div><label>Жиры (г)</label><input id="cfFat" type="number" step="0.1" placeholder="24" /></div>
+        <div><label>Станд. порция (г)</label><input id="cfPortion" type="number" value="100" /></div>
       </div>
-      <ul id="resItemsList" class="text-xs text-gray-600 space-y-1 border-t pt-2"></ul>
-      <button id="saveMealBtn" onclick="addMealToLog()" class="w-full py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-medium">Записать</button>
+      <button onclick="saveCustomFood()" class="btn-dark" style="margin-top:10px;">Сохранить в базу</button>
     </div>
 
-    <div class="pt-2">
-      <div class="flex justify-between items-center text-xs text-gray-500 mb-2">
-        <span id="dayTotalsHeader" class="font-semibold text-gray-700">Рацион дня (0г белка • 0.0 ХЕ)</span>
-        <button id="clearLogBtn" onclick="clearDayLog()" class="hidden text-blue-600 underline">Сбросить</button>
+    <!-- Настройки профиля -->
+    <div id="settingsBox" class="hidden card">
+      <strong style="font-size:14px;">Параметры тела и инсулина</strong>
+      <div class="grid-3" style="margin-top:8px;">
+        <div><label>Вес (кг)</label><input id="weightInput" type="number" value="75" /></div>
+        <div><label>Рост (см)</label><input id="heightInput" type="number" value="178" /></div>
+        <div><label>Возраст</label><input id="ageInput" type="number" value="30" /></div>
       </div>
-      <div id="mealsLogContainer" class="space-y-2"><p class="text-xs text-gray-400 text-center py-4">Пока нет записей за сегодня</p></div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div><label>Пол</label><select id="genderInput"><option value="male">Мужской</option><option value="female">Женский</option></select></div>
+        <div><label>Цель</label><select id="goalInput"><option value="maintain">Удержание</option><option value="lose">Снижение веса</option><option value="gain">Набор массы</option></select></div>
+      </div>
+      <div class="grid-3" style="margin-top:8px;">
+        <div><label>УК (ед/ХЕ)</label><input id="carbRatioInput" type="number" step="0.1" value="1.5" /></div>
+        <div><label>ФЧИ (ммоль)</label><input id="isfInput" type="number" step="0.1" value="2.0" /></div>
+        <div><label>Цель СК</label><input id="targetGlucoseInput" type="number" step="0.1" value="5.5" /></div>
+      </div>
+      <button onclick="saveSettings()" class="btn-dark" style="margin-top:10px;">Сохранить настройки</button>
+    </div>
+
+    <!-- Дашборд -->
+    <div class="dash grid-3">
+      <div><p class="label-xs">Остаток ккал</p><p id="remKcal" class="val-lg">2000</p><p id="totKcal" class="sub-xs">из 2000</p></div>
+      <div><p class="label-xs">Шаги / День</p><p id="totSteps" class="val-lg">9 000</p><p id="protStat" class="sub-xs">Белок: 0/112г</p></div>
+      <div><p class="label-xs">Сахар (ммоль)</p><input id="glucoseInput" type="number" step="0.1" value="6.0" oninput="checkGlucose()" /></div>
+    </div>
+
+    <div id="warnHigh" class="hidden warn-red">⚠️ Сахар &gt;13 ммоль/л: отложите интенсивную ходьбу и проверьте кетоны.</div>
+    <div id="warnLow" class="hidden warn-amber">⚠️ Гипогликемия (&lt;3.9): примите 15 г быстрых углеводов (1.5 ХЕ) без инсулина!</div>
+    <div id="notFoundBox" class="hidden warn-amber"></div>
+
+    <!-- Ввод еды -->
+    <div class="card">
+      <div class="flex gap-2">
+        <textarea id="mealInput" rows="2" placeholder="Например: гречка 150г, курица 120г, яблоко 100"></textarea>
+        <button onclick="startVoice()" style="height:58px;font-size:18px;">🎤</button>
+      </div>
+      <button onclick="analyzeMeal()" class="btn-dark" style="margin-top:8px;">Рассчитать блюдо</button>
+    </div>
+
+    <!-- Результат -->
+    <div id="resultCard" class="hidden card">
+      <div class="flex justify-between">
+        <strong id="resTitle" style="font-size:14px;">Итог приема пищи</strong>
+        <span id="resXe" class="badge">0 ХЕ</span>
+      </div>
+      <p id="resVerdict" style="font-size:12px;color:#334155;margin:8px 0 0;"></p>
+      <div id="bolusBox" class="bolus-box">
+        <strong id="resBolus" style="font-size:13px;"></strong>
+        <div id="resBolusSub" style="font-size:11px;margin-top:2px;"></div>
+      </div>
+      <ul id="resList"></ul>
+      <button id="saveMealBtn" onclick="saveMeal()" class="btn-green">Записать в дневник</button>
+    </div>
+
+    <!-- Рацион дня -->
+    <div>
+      <div class="flex justify-between" style="font-size:12px;margin-bottom:6px;">
+        <strong id="daySummary">Рацион дня (0г белка • 0.0 ХЕ)</strong>
+        <button id="clearBtn" onclick="clearLog()" class="hidden" style="padding:2px 8px;font-size:11px;">Сбросить</button>
+      </div>
+      <div id="logList" style="display:flex;flex-direction:column;gap:6px;"></div>
     </div>
   </main>
-
   <script>
+    const BASE_FOODS = [
+      ["греч", "Гречка отварная", 110, 4.2, 1.1, 21.3, 150, 1],
+      ["рис", "Рис отварной", 116, 2.2, 0.5, 24.9, 150, 2],
+      ["овсян", "Овсянка на воде", 88, 3.0, 1.7, 15.0, 200, 1],
+      ["макарон", "Макароны отварные", 112, 3.5, 0.4, 23.2, 150, 1],
+      ["картош", "Картофель отварной", 82, 2.0, 0.4, 16.7, 150, 3],
+      ["картофел", "Картофель отварной", 82, 2.0, 0.4, 16.7, 150, 3],
+      ["пюре", "Картофельное пюре", 106, 2.1, 4.2, 14.7, 150, 3],
+      ["перлов", "Перловка отварная", 109, 3.1, 0.4, 22.2, 150, 1],
+      ["булгур", "Булгур отварной", 83, 3.1, 0.2, 18.6, 150, 1],
+      ["куриц", "Курица (филе/грудка)", 113, 23.6, 1.9, 0.4, 120, 1],
+      ["грудк", "Куриная грудка", 113, 23.6, 1.9, 0.4, 120, 1],
+      ["бедр", "Куриное бедро", 185, 19.0, 12.0, 0, 120, 1],
+      ["индейк", "Индейка филе", 115, 21.6, 2.5, 0.5, 120, 1],
+      ["говядин", "Говядина", 187, 18.9, 12.4, 0, 120, 1],
+      ["свинин", "Свинина", 259, 16.0, 21.6, 0, 120, 1],
+      ["котлет", "Котлета домашняя", 230, 15.0, 16.0, 6.5, 100, 1],
+      ["пельмен", "Пельмени", 275, 11.9, 12.4, 29.0, 200, 2],
+      ["сосиск", "Сосиски", 266, 11.0, 23.9, 1.6, 100, 1],
+      ["колбас", "Колбаса вареная", 257, 12.8, 22.2, 1.5, 50, 1],
+      ["рыб", "Рыба (средняя)", 130, 18.0, 6.0, 0, 150, 1],
+      ["лосос", "Лосось / Семга", 208, 20.0, 13.0, 0, 130, 1],
+      ["семг", "Семга", 208, 20.0, 13.0, 0, 130, 1],
+      ["форел", "Форель", 148, 19.5, 7.5, 0, 130, 1],
+      ["треск", "Треска", 78, 17.7, 0.7, 0, 150, 1],
+      ["минта", "Минтай", 72, 15.9, 0.9, 0, 150, 1],
+      ["скумбри", "Скумбрия", 191, 18.0, 13.2, 0, 130, 1],
+      ["тунец", "Тунец", 101, 22.7, 1.0, 0, 120, 1],
+      ["кревет", "Креветки", 95, 20.5, 1.6, 0, 100, 1],
+      ["яйц", "Яйцо куриное", 157, 12.7, 11.5, 0.7, 110, 1],
+      ["омлет", "Омлет", 184, 9.6, 15.4, 1.9, 150, 1],
+      ["творог", "Творог 5%", 121, 17.2, 5.0, 1.8, 150, 1],
+      ["сыр", "Сыр твердый", 350, 25.0, 26.0, 0, 40, 1],
+      ["молок", "Молоко 2.5%", 52, 2.8, 2.5, 4.7, 200, 1],
+      ["кефир", "Кефир 2.5%", 50, 2.9, 2.5, 4.0, 200, 1],
+      ["йогурт", "Йогурт натуральный", 66, 5.0, 3.2, 3.5, 150, 1],
+      ["сметан", "Сметана 15%", 158, 2.6, 15.0, 3.0, 30, 1],
+      ["масл", "Масло сливочное/раст.", 748, 0.5, 82.5, 0.8, 10, 1],
+      ["хлеб", "Хлеб (черный/серый)", 214, 6.6, 1.2, 40.7, 35, 2],
+      ["батон", "Батон белый", 264, 7.5, 2.9, 50.9, 35, 3],
+      ["лаваш", "Лаваш тонкий", 236, 7.9, 1.0, 47.7, 50, 2],
+      ["огур", "Огурец свежий", 15, 0.8, 0.1, 2.8, 100, 1],
+      ["помидор", "Помидор / Томат", 20, 1.1, 0.2, 3.7, 100, 1],
+      ["томат", "Томат свежий", 20, 1.1, 0.2, 3.7, 100, 1],
+      ["капуст", "Капуста белокочанная", 28, 1.8, 0.1, 4.7, 100, 1],
+      ["броккол", "Брокколи", 34, 2.8, 0.4, 6.6, 150, 1],
+      ["перец", "Перец болгарский", 27, 1.3, 0, 5.3, 100, 1],
+      ["морков", "Морковь", 35, 1.3, 0.1, 6.9, 80, 2],
+      ["салат", "Салат овощной с маслом", 65, 1.1, 5.0, 3.8, 150, 1],
+      ["борщ", "Борщ", 58, 3.5, 2.9, 4.3, 300, 1],
+      ["суп", "Суп куриный с лапшой", 62, 4.5, 2.1, 6.2, 300, 2],
+      ["яблок", "Яблоко", 47, 0.4, 0.4, 9.8, 150, 1],
+      ["банан", "Банан", 96, 1.5, 0.5, 21.0, 120, 2],
+      ["апельсин", "Апельсин", 43, 0.9, 0.2, 8.1, 150, 1],
+      ["мандарин", "Мандарин", 38, 0.8, 0.2, 7.5, 100, 1],
+      ["груш", "Груша", 47, 0.4, 0.3, 10.3, 150, 1],
+      ["виноград", "Виноград", 72, 0.6, 0.6, 15.4, 100, 2],
+      ["ягод", "Ягоды (клубника/малина)", 42, 0.8, 0.4, 7.7, 100, 1],
+      ["клубник", "Клубника", 41, 0.8, 0.4, 7.5, 100, 1],
+      ["морожен", "Мороженое пломбир", 227, 3.7, 15.0, 20.4, 100, 2],
+      ["шоколад", "Шоколад молочный", 545, 6.9, 32.0, 56.0, 30, 2],
+      ["конфет", "Конфета шоколадная", 480, 4.5, 22.0, 65.0, 20, 3],
+      ["печень", "Печенье", 437, 7.5, 14.0, 68.0, 40, 3],
+      ["сахар", "Сахар", 398, 0, 0, 99.8, 10, 3],
+      ["мед", "Мед", 329, 0.8, 0, 81.5, 15, 3],
+      ["сок", "Сок фруктовый", 48, 0.5, 0.1, 11.2, 200, 3],
+      ["кофе", "Кофе с молоком (без сахара)", 25, 1.2, 1.0, 2.0, 200, 1],
+      ["чай", "Чай без сахара", 1, 0, 0, 0.2, 250, 1],
+      ["пицц", "Пицца", 265, 11.0, 10.0, 32.0, 150, 3],
+      ["бургер", "Бургер", 275, 14.0, 12.0, 27.0, 200, 3],
+      ["орех", "Орехи (грецкие/миндаль)", 620, 17.0, 55.0, 12.0, 30, 1]
+    ];
     let state = {
-      apiKey: '', apiUrl: 'https://openrouter.ai', model: 'openai/gpt-4o-mini', useProxy: false,
       profile: { weightKg: 75, heightCm: 178, age: 30, gender: 'male', goal: 'maintain', carbRatio: 1.5, isf: 2.0, targetGlucose: 5.5 },
-      mealsLog: [], currentAnalysis: null
+      customFoods: [],
+      mealsLog: [],
+      lastCalc: null
     };
 
     window.onload = function () {
-      const savedKey = localStorage.getItem('sd1_api_key');
-      if (savedKey) state.apiKey = savedKey; else toggleSettings(true);
-      if (localStorage.getItem('sd1_api_url')) state.apiUrl = localStorage.getItem('sd1_api_url');
-      if (localStorage.getItem('sd1_model')) state.model = localStorage.getItem('sd1_model');
-      if (localStorage.getItem('sd1_use_proxy')) state.useProxy = localStorage.getItem('sd1_use_proxy') === 'true';
       if (localStorage.getItem('sd1_profile')) state.profile = { ...state.profile, ...JSON.parse(localStorage.getItem('sd1_profile')) };
+      if (localStorage.getItem('sd1_custom_foods')) state.customFoods = JSON.parse(localStorage.getItem('sd1_custom_foods'));
 
-      document.getElementById('apiKeyInput').value = state.apiKey;
-      document.getElementById('apiUrlInput').value = state.apiUrl;
-      document.getElementById('modelInput').value = state.model;
-      document.getElementById('useProxyInput').checked = state.useProxy;
       document.getElementById('weightInput').value = state.profile.weightKg;
       document.getElementById('heightInput').value = state.profile.heightCm;
       document.getElementById('ageInput').value = state.profile.age;
@@ -157,33 +217,18 @@
       document.getElementById('targetGlucoseInput').value = state.profile.targetGlucose;
 
       const today = new Date().toISOString().split('T')[0];
-      if (localStorage.getItem('sd1_log_date') === today) {
-        const savedLog = localStorage.getItem('sd1_meals_log');
-        if (savedLog) state.mealsLog = JSON.parse(savedLog);
+      if (localStorage.getItem('sd1_log_date') === today && localStorage.getItem('sd1_meals_log')) {
+        state.mealsLog = JSON.parse(localStorage.getItem('sd1_meals_log'));
       } else {
         localStorage.setItem('sd1_log_date', today);
         localStorage.removeItem('sd1_meals_log');
       }
-      updateDashboard(); renderMealsLog();
+      updateDash(); renderLog();
     };
-    function toggleSettings(forceOpen) {
-      const panel = document.getElementById('settingsPanel');
-      const btn = document.getElementById('toggleSettingsBtn');
-      const show = forceOpen === true || panel.classList.contains('hidden');
-      panel.classList.toggle('hidden', !show);
-      btn.textContent = show ? 'Закрыть' : '⚙️ Настройки';
-    }
 
-    function applyPreset(url, model) {
-      document.getElementById('apiUrlInput').value = url;
-      document.getElementById('modelInput').value = model;
-    }
+    function toggleBox(id) { document.getElementById(id).classList.toggle('hidden'); }
 
     function saveSettings() {
-      state.apiKey = document.getElementById('apiKeyInput').value.replace(/[^\x21-\x7E]/g, '').trim();
-      state.apiUrl = document.getElementById('apiUrlInput').value.trim().replace(/\/+$/, '');
-      state.model = document.getElementById('modelInput').value.trim();
-      state.useProxy = document.getElementById('useProxyInput').checked;
       state.profile = {
         weightKg: Number(document.getElementById('weightInput').value) || 75,
         heightCm: Number(document.getElementById('heightInput').value) || 178,
@@ -194,16 +239,28 @@
         isf: Number(document.getElementById('isfInput').value) || 2.0,
         targetGlucose: Number(document.getElementById('targetGlucoseInput').value) || 5.5
       };
-      localStorage.setItem('sd1_api_key', state.apiKey);
-      localStorage.setItem('sd1_api_url', state.apiUrl);
-      localStorage.setItem('sd1_model', state.model);
-      localStorage.setItem('sd1_use_proxy', String(state.useProxy));
       localStorage.setItem('sd1_profile', JSON.stringify(state.profile));
-      document.getElementById('errorBox').classList.add('hidden');
-      toggleSettings(false); updateDashboard();
+      toggleBox('settingsBox'); updateDash();
     }
 
-    function calculateTargets() {
+    function saveCustomFood() {
+      const name = document.getElementById('cfName').value.trim();
+      if (!name) return;
+      state.customFoods.unshift([
+        name.toLowerCase().slice(0, 6), name,
+        Number(document.getElementById('cfKcal').value) || 0,
+        Number(document.getElementById('cfProt').value) || 0,
+        Number(document.getElementById('cfFat').value) || 0,
+        Number(document.getElementById('cfCarb').value) || 0,
+        Number(document.getElementById('cfPortion').value) || 100, 2
+      ]);
+      localStorage.setItem('sd1_custom_foods', JSON.stringify(state.customFoods));
+      document.getElementById('cfName').value = '';
+      toggleBox('customFoodBox');
+      alert(`Продукт «${name}» сохранен в базу!`);
+    }
+
+    function getTargets() {
       const p = state.profile;
       let tdee = (10 * p.weightKg + 6.25 * p.heightCm - 5 * p.age + (p.gender === 'male' ? 5 : -161)) * 1.375;
       if (p.goal === 'lose') tdee *= 0.85;
@@ -211,35 +268,29 @@
       const bmi = p.weightKg / Math.pow(p.heightCm / 100, 2);
       let steps = bmi >= 30 ? 6000 : bmi >= 25 ? 7500 : 9000;
       if (p.goal === 'lose') steps += 1000;
-      return { targetKcal: Math.round(tdee), targetProtein: Math.round(p.weightKg * 1.5), targetSteps: steps };
+      return { kcal: Math.round(tdee), prot: Math.round(p.weightKg * 1.5), steps };
     }
 
-    function updateDashboard() {
-      const t = calculateTargets();
-      const kcal = state.mealsLog.reduce((s, m) => s + m.kcal, 0);
-      const prot = state.mealsLog.reduce((s, m) => s + m.protein, 0);
-      const xe = state.mealsLog.reduce((s, m) => s + m.xe, 0);
-      document.getElementById('remainingKcalDisplay').textContent = t.targetKcal - kcal;
-      document.getElementById('targetKcalDisplay').textContent = `из ${t.targetKcal}`;
-      document.getElementById('targetStepsDisplay').textContent = t.targetSteps.toLocaleString('ru-RU');
-      document.getElementById('proteinDisplay').textContent = `Белок: ${prot}/${t.targetProtein}г`;
-      document.getElementById('dayTotalsHeader').textContent = `Рацион дня (${prot}г белка • ${xe.toFixed(1)} ХЕ)`;
+    function updateDash() {
+      const t = getTargets();
+      const eatenKcal = state.mealsLog.reduce((s, m) => s + m.kcal, 0);
+      const eatenProt = state.mealsLog.reduce((s, m) => s + m.prot, 0);
+      const eatenXe = state.mealsLog.reduce((s, m) => s + m.xe, 0);
+      document.getElementById('remKcal').textContent = t.kcal - eatenKcal;
+      document.getElementById('totKcal').textContent = `из ${t.kcal}`;
+      document.getElementById('totSteps').textContent = t.steps.toLocaleString('ru-RU');
+      document.getElementById('protStat').textContent = `Белок: ${eatenProt}/${t.prot}г`;
+      document.getElementById('daySummary').textContent = `Рацион дня (${eatenProt}г белка • ${eatenXe.toFixed(1)} ХЕ)`;
+    }
+    function checkGlucose() {
+      const g = parseFloat(document.getElementById('glucoseInput').value) || 5.5;
+      document.getElementById('warnHigh').classList.toggle('hidden', g <= 13.0);
+      document.getElementById('warnLow').classList.toggle('hidden', g >= 3.9);
     }
 
-    function checkGlucoseWarnings() {
-      const val = parseFloat(document.getElementById('glucoseInput').value) || 5.5;
-      document.getElementById('highGlucoseWarn').classList.toggle('hidden', val <= 13.0);
-      document.getElementById('lowGlucoseWarn').classList.toggle('hidden', val >= 3.9);
-    }
-
-    function showError(msg) {
-      const box = document.getElementById('errorBox');
-      box.textContent = msg; box.classList.remove('hidden');
-    }
-
-    function startVoiceInput() {
+    function startVoice() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showError('Голосовой ввод не поддерживается браузером.');
+      if (!SR) return alert('Голосовой ввод не поддерживается браузером');
       const r = new SR(); r.lang = 'ru-RU';
       r.onresult = (e) => {
         const inp = document.getElementById('mealInput');
@@ -247,102 +298,95 @@
       };
       r.start();
     }
-    async function executeRequest(url, payload) {
-      const headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.apiKey}` };
-      if (url.includes('openrouter.ai')) { headers['HTTP-Referer'] = window.location.origin; headers['X-Title'] = 'SD1'; }
-      const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(payload) });
-      const text = await res.text();
-      if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 150)}`);
-      return JSON.parse(text);
-    }
 
-    async function handleAnalyze() {
-      document.getElementById('errorBox').classList.add('hidden');
-      const mealText = document.getElementById('mealInput').value.trim();
-      if (!state.apiKey) { showError('Введи API-ключ в настройках.'); return toggleSettings(true); }
-      if (!mealText) return;
+    function analyzeMeal() {
+      const raw = document.getElementById('mealInput').value.trim();
+      if (!raw) return;
 
-      const btn = document.getElementById('analyzeBtn');
-      btn.disabled = true; btn.textContent = 'Анализирую...';
-      document.getElementById('resultCard').classList.add('hidden');
+      const allFoods = [...state.customFoods, ...BASE_FOODS];
+      const parts = raw.split(/[,;\n]+|\s+и\s+/i).map(s => s.trim()).filter(Boolean);
+      const found = [], unknown = [];
+
+      parts.forEach(part => {
+        const lower = part.toLowerCase();
+        const weightMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(?:г|гр|мл)?/);
+        const food = allFoods.find(f => lower.includes(f[0]));
+
+        if (food) {
+          const weight = weightMatch ? parseFloat(weightMatch[1].replace(',', '.')) : food[6];
+          const k = weight / 100;
+          const isFried = lower.includes('жарен');
+          const kcal = Math.round(food[2] * k + (isFried ? 55 : 0));
+          const prot = Number((food[3] * k).toFixed(1));
+          const fat = Number((food[4] * k + (isFried ? 6 : 0)).toFixed(1));
+          const carb = Number((food[5] * k).toFixed(1));
+          const xe = Number((carb / 10).toFixed(1));
+          found.push({ name: food[1] + (isFried ? ' (жар.)' : ''), weight, assumed: !weightMatch, kcal, prot, fat, carb, xe, gi: food[7] });
+        } else {
+          unknown.push(part);
+        }
+      });
+
+      const nfBox = document.getElementById('notFoundBox');
+      if (unknown.length) {
+        nfBox.innerHTML = `Не найдено в базе: <b>${unknown.join(', ')}</b>. Добавь через «+ Продукт» сверху.`;
+        nfBox.classList.remove('hidden');
+      } else nfBox.classList.add('hidden');
+
+      if (!found.length) { document.getElementById('resultCard').classList.add('hidden'); return; }
+
+      const totKcal = found.reduce((s, i) => s + i.kcal, 0);
+      const totProt = Number(found.reduce((s, i) => s + i.prot, 0).toFixed(1));
+      const totFat = Number(found.reduce((s, i) => s + i.fat, 0).toFixed(1));
+      const totCarb = Number(found.reduce((s, i) => s + i.carb, 0).toFixed(1));
+      const totXe = Number((totCarb / 10).toFixed(1));
+      const maxGi = Math.max(...found.map(i => i.gi));
 
       const glucose = parseFloat(document.getElementById('glucoseInput').value) || 5.5;
-      const remKcal = calculateTargets().targetKcal - state.mealsLog.reduce((s, m) => s + m.kcal, 0);
-      const prompt = `Ты нутрициолог СД1. Верни ТОЛЬКО валидный JSON. 1 ХЕ=10г угл. Учитывай масло при жарке. Сахар ${glucose}, остаток ${remKcal} ккал. Схема: {"items":[{"name":"str","weight_g":0,"assumed_weight":false,"kcal":0,"protein_g":0,"fat_g":0,"carbs_g":0,"xe":0}],"totals":{"kcal":0,"protein_g":0,"fat_g":0,"carbs_g":0,"xe":0},"verdict":{"score":8,"summary":"str","warning":null}}`;
-      const payload = { model: state.model, messages: [{ role: 'system', content: prompt }, { role: 'user', content: mealText }], temperature: 0.1 };
-      const direct = `${state.apiUrl}/chat/completions`;
-      const proxy = `https://corsproxy.io{encodeURIComponent(direct)}`;
-
-      try {
-        let data;
-        if (state.useProxy) data = await executeRequest(proxy, payload);
-        else {
-          try { data = await executeRequest(direct, payload); }
-          catch (e) { if (e.message.includes('Failed to fetch') || e.name === 'TypeError') data = await executeRequest(proxy, payload); else throw e; }
-        }
-        const match = (data?.choices?.[0]?.message?.content || '').match(/\{[\s\S]*\}/);
-        if (!match) throw new Error('Неверный формат ответа ИИ.');
-        state.currentAnalysis = JSON.parse(match[0]);
-        renderResult(state.currentAnalysis, glucose);
-      } catch (err) {
-        showError(`Ошибка: ${err.message}`);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Рассчитать блюдо';
-      }
-    }
-
-    function renderResult(data, glucose) {
       const p = state.profile;
-      const carbs = Number(data.totals.carbs_g) || 0;
-      const xe = Number((carbs / 10).toFixed(1));
-      const foodB = xe * p.carbRatio;
-      const corrB = glucose > p.targetGlucose + 1.5 ? (glucose - p.targetGlucose) / p.isf : 0;
+      const foodBolus = totXe * p.carbRatio;
+      const corrBolus = glucose > p.targetGlucose + 1.5 ? (glucose - p.targetGlucose) / p.isf : 0;
 
-      document.getElementById('resScore').textContent = `Оценка: ${data.verdict.score}/10`;
-      document.getElementById('resXe').textContent = `${xe} ХЕ (${carbs}г угл)`;
-      document.getElementById('resSummary').textContent = data.verdict.summary;
-      const warn = document.getElementById('resWarning');
-      warn.textContent = data.verdict.warning ? `⚡ ${data.verdict.warning}` : '';
-      warn.classList.toggle('hidden', !data.verdict.warning);
+      document.getElementById('resXe').textContent = `${totXe} ХЕ (${totCarb}г угл)`;
 
-      const bolusBox = document.getElementById('bolusBox');
-      bolusBox.classList.toggle('hidden', glucose < 3.9);
-      document.getElementById('resTotalBolus').textContent = `Ориентировочный болюс: ~${(foodB + corrB).toFixed(1)} ед.`;
-      document.getElementById('resBolusDetails').textContent = `Еда: ${foodB.toFixed(1)} ед. + Коррекция: ${corrB.toFixed(1)} ед.`;
+      let notes = [];
+      if (maxGi === 3) notes.push('Быстрые углеводы — возможен резкий подъем сахара.');
+      if (totFat > 20 || totProt > 30) notes.push('Много белков/жиров — возможен поздний подъем через 3–4 часа.');
+      if (!notes.length) notes.push('Сбалансированный прием пищи, плавное усвоение.');
+      document.getElementById('resVerdict').textContent = `Б: ${totProt}г • Ж: ${totFat}г • У: ${totCarb}г. ${notes.join(' ')}`;
 
-      const list = document.getElementById('resItemsList'); list.innerHTML = '';
-      data.items.forEach(i => {
-        const li = document.createElement('li'); li.className = 'flex justify-between';
-        li.innerHTML = `<span>${i.name} (${i.weight_g}г)</span><span class="font-medium">${i.kcal} ккал | ${i.xe} ХЕ</span>`;
-        list.appendChild(li);
-      });
-      document.getElementById('saveMealBtn').textContent = `Записать (+${Math.round(data.totals.kcal)} ккал / +${xe} ХЕ)`;
+      const bBox = document.getElementById('bolusBox');
+      bBox.classList.toggle('hidden', glucose < 3.9);
+      document.getElementById('resBolus').textContent = `Ориентировочный болюс: ~${(foodBolus + corrBolus).toFixed(1)} ед.`;
+      document.getElementById('resBolusSub').textContent = `Еда: ${foodBolus.toFixed(1)} ед. (УК ${p.carbRatio}) + Коррекция: ${corrBolus.toFixed(1)} ед.`;
+
+      const ul = document.getElementById('resList'); ul.innerHTML = '';
+      found.forEach(i => { ul.innerHTML += `<li><span>${i.name} (${i.weight}г${i.assumed ? '≈' : ''})</span><strong>${i.kcal} ккал • ${i.xe} ХЕ</strong></li>`; });
+
+      state.lastCalc = { text: raw, kcal: totKcal, prot: Math.round(totProt), xe: totXe };
+      document.getElementById('saveMealBtn').textContent = `Записать (+${totKcal} ккал / +${totXe} ХЕ)`;
       document.getElementById('resultCard').classList.remove('hidden');
     }
 
-    function addMealToLog() {
-      const a = state.currentAnalysis; if (!a) return;
-      const xe = Number((Number(a.totals.carbs_g) / 10).toFixed(1));
-      state.mealsLog.unshift({ id: Date.now(), time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }), text: document.getElementById('mealInput').value.trim(), kcal: Math.round(a.totals.kcal), protein: Math.round(a.totals.protein_g || 0), xe });
+    function saveMeal() {
+      if (!state.lastCalc) return;
+      state.mealsLog.unshift({ time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }), ...state.lastCalc });
       localStorage.setItem('sd1_meals_log', JSON.stringify(state.mealsLog));
       document.getElementById('resultCard').classList.add('hidden');
-      document.getElementById('mealInput').value = ''; state.currentAnalysis = null;
-      updateDashboard(); renderMealsLog();
+      document.getElementById('mealInput').value = ''; state.lastCalc = null;
+      updateDash(); renderLog();
     }
 
-    function renderMealsLog() {
-      const c = document.getElementById('mealsLogContainer');
-      const btn = document.getElementById('clearLogBtn');
-      if (!state.mealsLog.length) { c.innerHTML = '<p class="text-xs text-gray-400 text-center py-4">Пока нет записей за сегодня</p>'; btn.classList.add('hidden'); return; }
-      btn.classList.remove('hidden'); c.innerHTML = '';
-      state.mealsLog.forEach(m => {
-        c.innerHTML += `<div class="flex justify-between items-center p-2.5 bg-gray-50 rounded-xl border text-xs"><div class="truncate pr-2"><span class="text-gray-400 mr-1.5">${m.time}</span><span class="font-medium">${m.text}</span></div><div class="whitespace-nowrap font-semibold text-gray-700">${m.kcal} ккал • ${m.xe} ХЕ</div></div>`;
-      });
+    function renderLog() {
+      const box = document.getElementById('logList'), btn = document.getElementById('clearBtn');
+      if (!state.mealsLog.length) { box.innerHTML = '<p style="font-size:12px;color:#94a3b8;text-align:center;padding:12px;">Пока нет записей за сегодня</p>'; btn.classList.add('hidden'); return; }
+      btn.classList.remove('hidden'); box.innerHTML = '';
+      state.mealsLog.forEach(m => { box.innerHTML += `<div class="card flex justify-between" style="padding:10px;font-size:12px;"><span><span style="color:#94a3b8;">${m.time}</span> ${m.text}</span><strong>${m.kcal} ккал • ${m.xe} ХЕ</strong></div>`; });
     }
 
-    function clearDayLog() {
+    function clearLog() {
       state.mealsLog = []; localStorage.removeItem('sd1_meals_log');
-      updateDashboard(); renderMealsLog();
+      updateDash(); renderLog();
     }
   </script>
 </body>
