@@ -4,7 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Личный кабинет СД1</title>
-  <script src="https://tailwindcss.com"></script>
+ <style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; }
+  main { max-width: 440px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .hidden { display: none !important; }
+  .flex { display: flex; align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-2 { gap: 8px; }
+  .grid { display: grid; gap: 8px; }
+  .grid-cols-2 { grid-template-columns: 1fr 1fr; }
+  .grid-cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .bg-slate-900 { background: #0f172a; color: #fff; }
+  .bg-white, .bg-slate-50, .bg-gray-50 { background: #fff; }
+  .bg-indigo-50 { background: #eef2ff; color: #1e1b4b; }
+  .bg-red-50 { background: #fef2f2; color: #991b1b; }
+  .bg-amber-50 { background: #fffbeb; color: #92400e; }
+  .bg-emerald-600 { background: #059669; color: #fff; }
+  .bg-slate-800 { background: #1e293b; color: #fff; }
+  .p-4 { padding: 16px; } .p-3 { padding: 12px; } .p-2 { padding: 8px; }
+  .rounded-2xl, .rounded-xl, .rounded-lg { border-radius: 12px; }
+  .border { border: 1px solid #e2e8f0; }
+  .text-center { text-align: center; }
+  .font-bold, .font-semibold { font-weight: 700; }
+  .text-lg { font-size: 18px; } .text-sm { font-size: 14px; } .text-xs { font-size: 12px; } .text-\[10px\] { font-size: 10px; }
+  .text-slate-400 { color: #94a3b8; } .text-emerald-400 { color: #34d399; }
+  input, select, textarea { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; margin-top: 4px; background: #fff; color: #0f172a; }
+  button { padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-weight: 600; cursor: pointer; }
+  .w-full { width: 100%; }
+  #glucoseInput { width: 68px; text-align: center; background: #1e293b; color: #34d399; border-color: #334155; font-weight: 700; }
+  ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f1f5f9; }
+</style>
 </head>
 <body class="bg-white text-gray-900 font-sans antialiased">
   <main class="max-w-md mx-auto p-4 space-y-4 pb-16">
